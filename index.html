@@ -556,7 +556,9 @@
         .contact-email {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 0.75rem;
+            max-width: 100%;
             font-size: 1.25rem;
             color: var(--accent-cyan);
             text-decoration: none;
@@ -566,6 +568,11 @@
             border: 1px solid rgba(0, 212, 255, 0.2);
             border-radius: 12px;
             transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .contact-email svg {
+            flex-shrink: 0;
         }
 
         .contact-email:hover {
@@ -742,7 +749,23 @@
             }
 
             .contact-card {
-                padding: 2rem;
+                padding: 2rem 1.25rem;
+            }
+
+            .contact-email {
+                width: 100%;
+                font-size: clamp(0.8rem, 3.5vw, 0.9rem);
+                padding: 0.85rem 0.75rem;
+                gap: 0.45rem;
+                white-space: nowrap;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .contact-email {
+                font-size: 0.68rem;
+                padding: 0.8rem 0.5rem;
+                gap: 0.35rem;
             }
         }
     </style>
