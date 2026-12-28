@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Wayne Fair Enterprises - Independent creative studio providing art, software, and digital services">
+    <meta name="description" content="Wayne Fair Enterprises - Independent creative studio providing art, software, AI tools, and digital services">
     <title>Wayne Fair Enterprises | Creative Studio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -349,8 +349,9 @@
         /* Projects Section */
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 2rem;
+            align-items: stretch;
         }
 
         .project-card {
@@ -361,6 +362,9 @@
             transition: all 0.4s ease;
             position: relative;
             overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
         }
 
         .project-card::before {
@@ -411,6 +415,7 @@
             color: var(--text-secondary);
             margin-bottom: 1.5rem;
             line-height: 1.7;
+            flex: 1;
         }
 
         .project-tags {
@@ -734,7 +739,7 @@
                     <span class="gradient-text">Experiences & Art</span>
                 </h1>
                 <p class="tagline">Independent creative studio providing art, software, and digital services</p>
-                <p>Wayne Fair Enterprises develops creative software applications, produces original artwork and prints, and publishes digital content and tools for individual creators.</p>
+                <p>Wayne Fair Enterprises develops creative software applications, produces original artwork and prints, and provides AI automation consulting for small businesses.</p>
                 <div class="hero-buttons">
                     <a href="#projects" class="btn btn-primary">
                         Explore Projects
@@ -752,12 +757,12 @@
                     <div class="about-text">
                         <span class="section-label">About</span>
                         <h2>Crafting Digital Excellence</h2>
-                        <p>Wayne Fair Enterprises is operated by Wayne Fair and functions as an independent creative and software development business. Our activities span software development, digital content creation, fine art production, and related creative services.</p>
+                        <p>Wayne Fair Enterprises is operated by Wayne Fair and functions as an independent creative and software development business. Our activities span software development, digital content creation, fine art production, AI automation consulting, and related creative services.</p>
                         <p>Every project is designed to be accessible, transparent, and user-focused, with clear descriptions of features, pricing, and usage where applicable.</p>
                     </div>
                     <div class="about-stats">
                         <div class="stat-card">
-                            <div class="stat-number">3+</div>
+                            <div class="stat-number">4+</div>
                             <div class="stat-label">Active Projects</div>
                         </div>
                         <div class="stat-card">
@@ -783,19 +788,19 @@
                 <div class="section-header">
                     <span class="section-label">Projects</span>
                     <h2>What We're Building</h2>
-                    <p class="section-description">A collection of creative software applications and artistic endeavors</p>
+                    <p class="section-description">Public-facing software, art, and consulting projects from Wayne Fair Enterprises</p>
                 </div>
                 <div class="projects-grid">
                     <div class="project-card">
                         <div class="project-icon">&#127912;</div>
                         <h3>Monet's Cat</h3>
-                        <p>An art-focused project offering guided creative tools, educational resources, and original artwork. Includes both digital tools and physical art products such as prints.</p>
+                        <p>A photo-to-painting planner that helps artists work from a reference photo using a drawing grid, color stages, and suggested pigment mixes.</p>
                         <div class="project-tags">
                             <span class="tag">Art</span>
                             <span class="tag">Education</span>
-                            <span class="tag">Prints</span>
+                            <span class="tag">Painting</span>
                         </div>
-                        <a href="https://monetscat.com" class="project-link" target="_blank">
+                        <a href="https://www.monetscat.com" class="project-link" target="_blank" rel="noopener noreferrer">
                             Visit Project
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                         </a>
@@ -803,28 +808,42 @@
                     <div class="project-card">
                         <div class="project-icon">&#127916;</div>
                         <h3>SceneFlowAI</h3>
-                        <p>A software application that assists users in creating video content using automation and artificial intelligence. Provides tools for scripting, media assembly, and video generation.</p>
+                        <p>An AI documentary and video production platform for scripting, assembling scenes, adding narration and captions, and exporting videos.</p>
                         <div class="project-tags">
                             <span class="tag">AI</span>
                             <span class="tag">Video</span>
-                            <span class="tag">Automation</span>
+                            <span class="tag">Documentary</span>
                         </div>
-                        <a href="https://sceneflowai.com" class="project-link" target="_blank">
+                        <a href="https://sceneflowai.app" class="project-link" target="_blank" rel="noopener noreferrer">
                             Visit Project
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                         </a>
                     </div>
                     <div class="project-card">
                         <div class="project-icon">&#128444;</div>
-                        <h3>Fine Art & Prints</h3>
-                        <p>Original artwork and limited-edition prints produced by Wayne Fair Enterprises. Availability, pricing, and fulfillment details provided upon inquiry.</p>
+                        <h3>Fair Impressions Art Gallery</h3>
+                        <p>Wayne Fair's original impressionist paintings and fine art prints, presented through the Fair Impressions Art Gallery.</p>
                         <div class="project-tags">
                             <span class="tag">Fine Art</span>
-                            <span class="tag">Limited Edition</span>
+                            <span class="tag">Impressionism</span>
                             <span class="tag">Prints</span>
                         </div>
-                        <a href="#contact" class="project-link">
-                            Inquire About Art
+                        <a href="https://waynefairart.com" class="project-link" target="_blank" rel="noopener noreferrer">
+                            Visit Gallery
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-icon">&#129302;</div>
+                        <h3>Tuscaloosa AI</h3>
+                        <p>AI automation and consulting for small businesses in Tuscaloosa, including after-hours answering, scheduling, follow-up, and custom workflows.</p>
+                        <div class="project-tags">
+                            <span class="tag">AI</span>
+                            <span class="tag">Consulting</span>
+                            <span class="tag">Automation</span>
+                        </div>
+                        <a href="https://www.tuscaloosaai.com" class="project-link" target="_blank" rel="noopener noreferrer">
+                            Visit Project
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                         </a>
                     </div>
@@ -877,7 +896,7 @@
                 </div>
                 <div class="footer-bottom">
                     <div class="copyright">
-                        &copy; 2025 Wayne Fair Enterprises. All rights reserved.
+                        &copy; 2026 Wayne Fair Enterprises. All rights reserved.
                     </div>
                     <div class="legal-links">
                         <a href="privacy.html">Privacy Policy</a>
