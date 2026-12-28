@@ -358,13 +358,16 @@
             background: var(--bg-card);
             border: 1px solid var(--border-color);
             border-radius: 20px;
-            padding: 2.5rem;
+            padding: 0;
             transition: all 0.4s ease;
             position: relative;
             overflow: hidden;
             display: flex;
             flex-direction: column;
             height: 100%;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
         }
 
         .project-card::before {
@@ -377,30 +380,54 @@
             background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
             opacity: 0;
             transition: opacity 0.3s ease;
+            z-index: 2;
         }
 
-        .project-card:hover {
+        .project-card:hover,
+        .project-card:focus-visible {
             border-color: rgba(255, 255, 255, 0.15);
             background: var(--bg-card-hover);
             transform: translateY(-8px);
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
         }
 
-        .project-card:hover::before {
+        .project-card:hover::before,
+        .project-card:focus-visible::before {
             opacity: 1;
         }
 
-        .project-icon {
-            width: 56px;
-            height: 56px;
-            border-radius: 14px;
+        .project-card:focus-visible {
+            outline: 2px solid var(--accent-cyan);
+            outline-offset: 3px;
+        }
+
+        .project-shot {
+            position: relative;
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            background: #0d0d14;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .project-shot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            display: block;
+            transition: transform 0.45s ease;
+        }
+
+        .project-card:hover .project-shot img,
+        .project-card:focus-visible .project-shot img {
+            transform: scale(1.04);
+        }
+
+        .project-body {
+            padding: 1.75rem 2rem 2rem;
             display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            margin-bottom: 1.5rem;
-            background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(168, 85, 247, 0.15));
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            flex-direction: column;
+            flex: 1;
         }
 
         .project-card h3 {
@@ -456,8 +483,16 @@
             transition: transform 0.3s ease;
         }
 
-        .project-link:hover svg {
+        .project-link:hover svg,
+        .project-card:hover .project-link svg,
+        .project-card:focus-visible .project-link svg {
             transform: translateX(4px);
+        }
+
+        .project-card:hover .project-link,
+        .project-card:focus-visible .project-link {
+            color: var(--accent-cyan);
+            gap: 0.75rem;
         }
 
         /* Business Info Section */
@@ -670,8 +705,8 @@
                 grid-template-columns: 1fr;
             }
 
-            .project-card {
-                padding: 2rem;
+            .project-body {
+                padding: 1.5rem;
             }
 
             .footer-top {
@@ -791,62 +826,78 @@
                     <p class="section-description">Public-facing software, art, and consulting projects from Wayne Fair Enterprises</p>
                 </div>
                 <div class="projects-grid">
-                    <div class="project-card">
-                        <div class="project-icon">&#127912;</div>
-                        <h3>Monet's Cat</h3>
-                        <p>A photo-to-painting planner that helps artists work from a reference photo using a drawing grid, color stages, and suggested pigment mixes.</p>
-                        <div class="project-tags">
-                            <span class="tag">Art</span>
-                            <span class="tag">Education</span>
-                            <span class="tag">Painting</span>
+                    <a class="project-card" href="https://www.monetscat.com" target="_blank" rel="noopener noreferrer">
+                        <div class="project-shot">
+                            <img src="images/monetscat-home.webp" alt="Homepage of Monet's Cat, a photo-to-painting planner" width="1280" height="800">
                         </div>
-                        <a href="https://www.monetscat.com" class="project-link" target="_blank" rel="noopener noreferrer">
-                            Visit Project
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                        </a>
-                    </div>
-                    <div class="project-card">
-                        <div class="project-icon">&#127916;</div>
-                        <h3>SceneFlowAI</h3>
-                        <p>An AI documentary and video production platform for scripting, assembling scenes, adding narration and captions, and exporting videos.</p>
-                        <div class="project-tags">
-                            <span class="tag">AI</span>
-                            <span class="tag">Video</span>
-                            <span class="tag">Documentary</span>
+                        <div class="project-body">
+                            <h3>Monet's Cat</h3>
+                            <p>A photo-to-painting planner that helps artists work from a reference photo using a drawing grid, color stages, and suggested pigment mixes.</p>
+                            <div class="project-tags">
+                                <span class="tag">Art</span>
+                                <span class="tag">Education</span>
+                                <span class="tag">Painting</span>
+                            </div>
+                            <span class="project-link">
+                                Visit Project
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            </span>
                         </div>
-                        <a href="https://sceneflowai.app" class="project-link" target="_blank" rel="noopener noreferrer">
-                            Visit Project
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                        </a>
-                    </div>
-                    <div class="project-card">
-                        <div class="project-icon">&#128444;</div>
-                        <h3>Fair Impressions Art Gallery</h3>
-                        <p>Wayne Fair's original impressionist paintings and fine art prints, presented through the Fair Impressions Art Gallery.</p>
-                        <div class="project-tags">
-                            <span class="tag">Fine Art</span>
-                            <span class="tag">Impressionism</span>
-                            <span class="tag">Prints</span>
+                    </a>
+                    <a class="project-card" href="https://sceneflowai.app" target="_blank" rel="noopener noreferrer">
+                        <div class="project-shot">
+                            <img src="images/sceneflowai-home.webp" alt="Homepage of SceneFlowAI, an AI documentary and video production platform" width="1280" height="800">
                         </div>
-                        <a href="https://waynefairart.com" class="project-link" target="_blank" rel="noopener noreferrer">
-                            Visit Gallery
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                        </a>
-                    </div>
-                    <div class="project-card">
-                        <div class="project-icon">&#129302;</div>
-                        <h3>Tuscaloosa AI</h3>
-                        <p>AI automation and consulting for small businesses in Tuscaloosa, including after-hours answering, scheduling, follow-up, and custom workflows.</p>
-                        <div class="project-tags">
-                            <span class="tag">AI</span>
-                            <span class="tag">Consulting</span>
-                            <span class="tag">Automation</span>
+                        <div class="project-body">
+                            <h3>SceneFlowAI</h3>
+                            <p>An AI documentary and video production platform for scripting, assembling scenes, adding narration and captions, and exporting videos.</p>
+                            <div class="project-tags">
+                                <span class="tag">AI</span>
+                                <span class="tag">Video</span>
+                                <span class="tag">Documentary</span>
+                            </div>
+                            <span class="project-link">
+                                Visit Project
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            </span>
                         </div>
-                        <a href="https://www.tuscaloosaai.com" class="project-link" target="_blank" rel="noopener noreferrer">
-                            Visit Project
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                        </a>
-                    </div>
+                    </a>
+                    <a class="project-card" href="https://waynefairart.com" target="_blank" rel="noopener noreferrer">
+                        <div class="project-shot">
+                            <img src="images/waynefairart-home.webp" alt="Homepage of Fair Impressions Art Gallery, featuring Wayne Fair's original impressionist paintings" width="1280" height="800">
+                        </div>
+                        <div class="project-body">
+                            <h3>Fair Impressions Art Gallery</h3>
+                            <p>Wayne Fair's original impressionist paintings and fine art prints, presented through the Fair Impressions Art Gallery.</p>
+                            <div class="project-tags">
+                                <span class="tag">Fine Art</span>
+                                <span class="tag">Impressionism</span>
+                                <span class="tag">Prints</span>
+                            </div>
+                            <span class="project-link">
+                                Visit Gallery
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            </span>
+                        </div>
+                    </a>
+                    <a class="project-card" href="https://www.tuscaloosaai.com" target="_blank" rel="noopener noreferrer">
+                        <div class="project-shot">
+                            <img src="images/tuscaloosaai-home.webp" alt="Homepage of Tuscaloosa AI, offering AI automation and consulting for small businesses in Tuscaloosa" width="1280" height="800">
+                        </div>
+                        <div class="project-body">
+                            <h3>Tuscaloosa AI</h3>
+                            <p>AI automation and consulting for small businesses in Tuscaloosa, including after-hours answering, scheduling, follow-up, and custom workflows.</p>
+                            <div class="project-tags">
+                                <span class="tag">AI</span>
+                                <span class="tag">Consulting</span>
+                                <span class="tag">Automation</span>
+                            </div>
+                            <span class="project-link">
+                                Visit Project
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            </span>
+                        </div>
+                    </a>
                 </div>
             </div>
         </section>
