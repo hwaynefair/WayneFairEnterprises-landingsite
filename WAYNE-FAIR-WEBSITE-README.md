@@ -28,10 +28,11 @@ A professional, Google-friendly landing page for Wayne Fair Enterprises with int
 
 1. **Hero Section** - Business name, tagline, description, CTA
 2. **About Section** - Business overview and philosophy
-3. **Projects Section** - Three project cards:
+3. **Projects Section** - Four project cards:
    - Monet's Cat
    - SceneFlowAI
-   - Fine Art & Prints
+   - Fair Impressions Art Gallery
+   - Tuscaloosa AI
 4. **Business Information** - DBA details and location
 5. **Contact Section** - Email contact
 6. **Footer** - Navigation links and copyright
@@ -78,8 +79,10 @@ Edit the CSS `:root` variables:
 
 ### Update Project Links
 Find and replace URLs in the projects section:
-- Monet's Cat: `https://monetscat.com`
-- SceneFlowAI: `https://sceneflowai.com`
+- Monet's Cat: `https://www.monetscat.com`
+- SceneFlowAI: `https://sceneflowai.app`
+- Fair Impressions Art Gallery: `https://waynefairart.com`
+- Tuscaloosa AI: `https://www.tuscaloosaai.com`
 
 ### Add Logo
 Add an image tag in the header:
